@@ -203,14 +203,29 @@ body.path-course-view .course-content {
 
                 .activityiconcontainer.courseicon.smaller {
                     flex-basis: 48px;
-                    width: 48px;
-                    min-width: 48px;
-                    height: 48px;
+                    width: 72px;
+                    min-width: 72px;
+                    height: 72px;
+                    min-height: 72px;
                     padding: 10px !important;
+                    @media (max-width: 767.98px) {
+                        width: 48px;
+                        min-width: 48px;
+                        height: 48px;
+                        min-height: 48px;
+                    }
 
                     .activityicon {
-                        width: 28px;
-                        height: 28px;
+                        width: 42px;
+                        height: 42px;
+                        min-width: 42px;
+                        min-height: 42px;
+                        @media (max-width: 767.98px) {
+                            width: 22px;
+                            height: 22px;
+                            min-width: 22px;
+                            min-height: 22px;
+                        }
                     }
                 }
 
@@ -316,10 +331,7 @@ body.path-course-view .course-content {
             white-space: normal;
 
             @media (max-width: 767.98px) {
-                &:is(li.activity > .activity-item:not(.activityinline).learnlingo-simple-activity-card *) {
-                    margin-inline-start: 0;
-                    font-size: .72rem;
-                }
+                display: none;
             }
         }
     }
