@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.5 - 2026-11-25
+
+- Reorganized theme SCSS into Moodle component partials and kept the primary and accent RGB colour tokens synchronized in light and dark modes.
+- Refined activity icon styling across course listings and activity headers, login styling, responsive layout and dark-mode surfaces.
+- Removed the theme-specific editing switch template and updated administration URLs.
+- Added an explicit empty capability definition file to clear stale theme-owned MCP capabilities during upgrades; MCP capabilities remain owned by `local_mcp`.
+- Updated regression tests and resolved code-checker issues after the SCSS refactor.
+
+**Comparison:** [2.2.4...2.2.5](https://github.com/EduardoKrausME/moodle-theme_learnlingo/compare/2.2.4...2.2.5)
+
 ## 2.2.4 - 2026-11-23
 
 - Preserved the configured Moodle site logo during LearnLingo installation and added regression coverage for logo preservation.
