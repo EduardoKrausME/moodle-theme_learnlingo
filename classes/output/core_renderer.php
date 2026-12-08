@@ -122,4 +122,24 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $context = $contextheader->export_for_template($this);
         return $this->render_from_template('core/context_header', $context);
     }
+
+    /**
+     * Ensure login template compatibility with older Moodle versions.
+     *
+     * @param string $templatename
+     * @param array|object $context
+     * @return string
+     */
+    public function render_from_template($templatename, $context) {
+        global $CFG;
+
+        if ($templatename === "core/loginform") {
+            $context = (object)$context;
+
+            $context->showloginform ??= true;
+            $context->hasauthinstructions ??= !empty($CFG->auth_instructions);
+        }
+
+        return parent::render_from_template($templatename, $context);
+    }
 }
