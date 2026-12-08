@@ -24,9 +24,9 @@
 
 namespace theme_learnlingo\output;
 
+use context_header;
 use context_system;
 use core\exception\moodle_exception;
-use core\output\context_header;
 use core\output\html_writer;
 use core_user;
 use moodle_url;
