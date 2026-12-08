@@ -1,4 +1,4 @@
-// learnlingo design tokens loaded before Boost and Bootstrap.
+// LearnLingo design tokens loaded before Boost and Bootstrap.
 // Colour tokens are configured in lib.php before this file is loaded.
 $link-color: $primary;
 $link-hover-color: darken($primary, 8%);
@@ -13,16 +13,39 @@ $btn-border-radius-lg: .95rem;
 $input-border-radius: .75rem;
 $input-border-radius-sm: .6rem;
 $input-border-radius-lg: .9rem;
-$font-family-sans-serif: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-$font-weight-semibold: 650;
+$font-family-sans-serif: Inter, ui-sans-serif, -apple-system,
+BlinkMacSystemFont, "Segoe UI", sans-serif;
 $box-shadow: 0 3px 0 rgba(37, 42, 55, .08);
 $box-shadow-sm: 0 2px 0 rgba(37, 42, 55, .07);
+
+// Cross-version Moodle and Bootstrap compatibility.
+$font-weight-semibold: 650 !default;
 $course-content-maxwidth: 1180px !default;
 $navbar-height: 60px !default;
 $medium-content-maxwidth: 1120px !default;
 $h5p-content-maxwidth: 1180px !default;
-$table-border-width: var(--#bs-border-width) !default;
-$table-border-color: var(--#bs-border-color) !default;
-$drawer-anchored-top-gap: 1rem;
+$drawer-anchored-top-gap: 1rem !default;
+
+// Bootstrap 4 and Bootstrap 5 compatibility.
+@mixin border-start-radius($radius) {
+    border-top-left-radius: $radius;
+    border-bottom-left-radius: $radius;
+}
+@mixin border-end-radius($radius) {
+    border-top-right-radius: $radius;
+    border-bottom-right-radius: $radius;
+}
+@mixin border-top-start-radius($radius) {
+    border-top-left-radius: $radius;
+}
+@mixin border-top-end-radius($radius) {
+    border-top-right-radius: $radius;
+}
+@mixin border-bottom-start-radius($radius) {
+    border-bottom-left-radius: $radius;
+}
+@mixin border-bottom-end-radius($radius) {
+    border-bottom-right-radius: $radius;
+}
 
 @import "moodle/fonts";
