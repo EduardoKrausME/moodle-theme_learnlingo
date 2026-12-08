@@ -48,7 +48,9 @@ $learnlingo-activity-colors: (
 
 // Moodle uses courseicon in course listings and modicon_<module> in activity headers.
 // Match the class token at either the start or a space-separated position.
-.activityiconcontainer:is(.courseicon, [class^="modicon_"], [class*=" modicon_"]) {
+.activityiconcontainer.courseicon,
+.activityiconcontainer[class^="modicon_"],
+.activityiconcontainer[class*=" modicon_"] {
     @include learnlingo-activity-icon(#7B8794);
 
     &:not(.isbranded) {
@@ -73,7 +75,8 @@ $learnlingo-activity-colors: (
 
 .path-course-view .activityiconcontainer.courseicon,
 .activity-item .activityiconcontainer.courseicon,
-.activityiconcontainer:is([class^="modicon_"], [class*=" modicon_"]) {
+.activityiconcontainer[class^="modicon_"],
+.activityiconcontainer[class*=" modicon_"] {
     width: 46px;
     height: 46px;
     min-width: 46px;
