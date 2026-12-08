@@ -82,8 +82,19 @@ final class pages {
         if (PHP_SAPI === 'cli' || (defined('CLI_SCRIPT') && CLI_SCRIPT) || empty($_SERVER['REQUEST_URI'])) {
             return null;
         }
-        $requestpath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-        $basepath = (string)(parse_url($CFG->wwwroot, PHP_URL_PATH) ?: '');
+        return self::path_from_request_uri($_SERVER['REQUEST_URI'], $CFG->wwwroot);
+    }
+
+    /**
+     * Resolve a custom page from the request URI without accepting POST parameters.
+     *
+     * @param string $requesturi Request URI including its query string.
+     * @param string $wwwroot Moodle site URL.
+     * @return string|null The requested page path, or null for unrelated requests.
+     */
+    public static function path_from_request_uri(string $requesturi, string $wwwroot): ?string {
+        $requestpath = parse_url($requesturi, PHP_URL_PATH);
+        $basepath = (string)(parse_url($wwwroot, PHP_URL_PATH) ?: '');
         $relative = substr((string)$requestpath, strlen($basepath));
         if ($basepath !== '' && !str_starts_with((string)$requestpath, rtrim($basepath, '/') . '/')
             && (string)$requestpath !== $basepath) {
@@ -91,8 +102,12 @@ final class pages {
         }
         $relative = '/' . ltrim($relative, '/');
         // Only intercept Moodle's real front-page entry point, not other PHP scripts.
-        if (($relative === '/' || $relative === '/index.php') && array_key_exists('page', $_GET)) {
-            return is_string($_GET['page']) ? (string)$_GET['page'] : '';
+        if ($relative === '/' || $relative === '/index.php') {
+            // Read only the URL query, keeping POST parameters out of front-page routing.
+            parse_str((string)parse_url($requesturi, PHP_URL_QUERY), $queryparams);
+            if (array_key_exists('page', $queryparams)) {
+                return is_string($queryparams['page']) ? clean_param($queryparams['page'], PARAM_RAW) : '';
+            }
         }
         if (preg_match('~^/index\.php/(?:(?<category>[a-z0-9-]+)/)?page-(?<slug>[a-z0-9-]+)$~D',
             $relative, $matches)) {

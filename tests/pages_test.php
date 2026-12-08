@@ -51,6 +51,27 @@ final class pages_test extends advanced_testcase {
         $this->assertNull(pages::split_path('/empresa/sobre-nos'));
     }
 
+    /**
+     * The custom page router only uses the URL query on the front page.
+     */
+    public function test_request_uri_resolves_only_custom_page_routes(): void {
+        $wwwroot = 'https://example.org/moodle';
+        $this->assertSame('sobre-nos', pages::path_from_request_uri('/moodle/?page=sobre-nos', $wwwroot));
+        $this->assertSame('empresa/sobre-nos',
+            pages::path_from_request_uri('/moodle/index.php?page=empresa%2Fsobre-nos', $wwwroot));
+        $this->assertSame('empresa/sobre-nos',
+            pages::path_from_request_uri('/moodle/index.php/empresa/page-sobre-nos', $wwwroot));
+        $this->assertSame('', pages::path_from_request_uri('/moodle/?page=', $wwwroot));
+        $this->assertSame('', pages::path_from_request_uri('/moodle/?page[]=sobre-nos', $wwwroot));
+        $this->assertNull(pages::path_from_request_uri('/moodle/?other=sobre-nos', $wwwroot));
+        $this->assertNull(pages::path_from_request_uri('/moodle/login/index.php?page=sobre-nos', $wwwroot));
+        $this->assertNull(pages::path_from_request_uri('/moodle-other/?page=sobre-nos', $wwwroot));
+        $this->assertNull(pages::path_from_request_uri('/?page=sobre-nos', $wwwroot));
+        $this->assertSame('sobre-nos',
+            pages::path_from_request_uri('/?page=sobre-nos', 'https://example.org'));
+        $this->assertNull(pages::path_from_request_uri('/', 'https://example.org'));
+    }
+
     public function test_same_slug_allowed_in_distinct_categories_but_not_in_same_category(): void {
         global $DB;
         $this->resetAfterTest(true);

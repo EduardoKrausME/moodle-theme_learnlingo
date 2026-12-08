@@ -65,9 +65,7 @@ final class dark_mode_test extends advanced_testcase {
 
         $light = file_get_contents($CFG->dirroot . '/theme/learnlingo/scss/_poss.scss');
         $frontpage = file_get_contents($CFG->dirroot . '/theme/learnlingo/scss/moodle/_frontpage.scss');
-        $imports = file_get_contents($CFG->dirroot . '/theme/learnlingo/scss/_learnlingo-moodle.scss');
-        $this->assertStringContainsString('@import "learnlingo-moodle";', $light);
-        $this->assertStringContainsString('@import "moodle/frontpage";', $imports);
+        $this->assertStringContainsString('@import "moodle/frontpage";', $light);
         $dark = file_get_contents($CFG->dirroot . '/theme/learnlingo/scss/moodle/_dark.scss');
         // Homepage tokens are aliases of the shared theme palette in both modes.
         foreach ([
@@ -107,9 +105,7 @@ final class dark_mode_test extends advanced_testcase {
         global $CFG;
         $setup = file_get_contents($CFG->dirroot . '/theme/learnlingo/templates/setup.mustache');
         $settings = file_get_contents($CFG->dirroot . '/theme/learnlingo/templates/darkmode_settings.mustache');
-        $root = file_get_contents($CFG->dirroot . '/theme/learnlingo/scss/_poss.scss');
-        $scss = file_get_contents($CFG->dirroot . '/theme/learnlingo/scss/_learnlingo-moodle.scss');
-        $this->assertStringContainsString('@import "learnlingo-moodle";', $root);
+        $scss = file_get_contents($CFG->dirroot . '/theme/learnlingo/scss/_poss.scss');
         $adminsettings = file_get_contents($CFG->dirroot . '/theme/learnlingo/settings.php');
 
         $this->assertStringContainsString('<a href="{{{darkinstallurl}}}" class="btn btn-secondary">', $setup);
