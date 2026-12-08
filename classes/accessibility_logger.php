@@ -24,6 +24,8 @@
 
 namespace theme_learnlingo;
 
+use core_text;
+
 /**
  * Dedicated persistence service for accessibility usage events.
  */
@@ -44,11 +46,11 @@ final class accessibility_logger {
             "courseid" => (int)$data["courseid"],
             "cmid" => (int)$data["cmid"],
             "action" => (string)$data["action"],
-            "item" => \core_text::substr((string)$data["item"], 0, 100),
+            "item" => core_text::substr((string)$data["item"], 0, 100),
             "status" => (string)$data["status"],
-            "activeitems" => \core_text::substr((string)$data["activeitems"], 0, 1000),
-            "statejson" => \core_text::substr((string)$data["statejson"], 0, 3000),
-            "pageurl" => is_string($pagepath) ? \core_text::substr($pagepath, 0, 2048) : "",
+            "activeitems" => core_text::substr((string)$data["activeitems"], 0, 1000),
+            "statejson" => core_text::substr((string)$data["statejson"], 0, 3000),
+            "pageurl" => is_string($pagepath) ? core_text::substr($pagepath, 0, 2048) : "",
             "timecreated" => time(),
         ];
 

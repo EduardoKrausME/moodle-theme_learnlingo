@@ -23,6 +23,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_learnlingo\accessibility_logger;
+
 define("AJAX_SCRIPT", true);
 
 require_once(__DIR__ . "/../../config.php");
@@ -55,7 +57,7 @@ if ($statejson !== "" && !is_array(json_decode($statejson, true))) {
     die;
 }
 
-$recordid = \theme_learnlingo\accessibility_logger::record((int)$USER->id, [
+$recordid = accessibility_logger::record((int)$USER->id, [
     "action" => $action,
     "item" => optional_param("item", "", PARAM_TEXT),
     "status" => $status,

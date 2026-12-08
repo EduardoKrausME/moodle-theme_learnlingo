@@ -29,6 +29,7 @@ use context_system;
 use core\exception\moodle_exception;
 use core\output\html_writer;
 use core_user;
+use dml_exception;
 use moodle_url;
 
 /**
@@ -41,7 +42,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @param null $maxwidth Requested logo width.
      * @param int $maxheight Requested logo height.
      * @return moodle_url|false
-     * @throws \dml_exception
+     * @throws dml_exception
      */
     public function get_logo_url($maxwidth = null, $maxheight = 200) {
         if ($this->page->pagelayout === 'login' && !empty($this->page->theme->settings->loginlogo)) {
@@ -129,6 +130,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @param string $templatename
      * @param array|object $context
      * @return string
+     * @throws moodle_exception
      */
     public function render_from_template($templatename, $context) {
         global $CFG;

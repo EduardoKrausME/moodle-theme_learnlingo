@@ -31,6 +31,7 @@ use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\contextlist;
+use core_privacy\local\request\core_userlist_provider;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 
@@ -45,7 +46,7 @@ use core_privacy\local\request\writer;
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\plugin\provider,
-    \core_privacy\local\request\core_userlist_provider {
+    core_userlist_provider {
 
     /** Accessibility log table name. */
     const ACCESSIBILITY_LOG_TABLE = "theme_learnlingo_accesslog";
@@ -187,7 +188,7 @@ class provider implements
             return;
         }
 
-        list($sql, $params) = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+        [$sql, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
         $DB->delete_records_select(self::ACCESSIBILITY_LOG_TABLE, "userid {$sql}", $params);
     }
 

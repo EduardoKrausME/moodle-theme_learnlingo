@@ -23,7 +23,9 @@
  */
 
 use core\hook\after_config;
+use core\hook\output\before_footer_html_generation;
 use theme_learnlingo\hook_listener;
+use theme_learnlingo\hooks\accessibility;
 use theme_learnlingo\hooks\primary_extend;
 
 defined('MOODLE_INTERNAL') || die;
@@ -38,7 +40,7 @@ $callbacks = [
         'callback' => [primary_extend::class, 'callback'],
     ],
     [
-        "hook" => \core\hook\output\before_footer_html_generation::class,
-        "callback" => [\theme_learnlingo\hooks\accessibility::class, "before_footer_html_generation"],
+        "hook" => before_footer_html_generation::class,
+        "callback" => [accessibility::class, "before_footer_html_generation"],
     ],
 ];
