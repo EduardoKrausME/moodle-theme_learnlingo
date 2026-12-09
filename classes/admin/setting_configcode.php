@@ -91,7 +91,7 @@ class setting_configcode extends admin_setting_configtextarea {
             // If your SCSS uses theme-relative @import directives, enable import paths.
             $compiler->setImportPaths([__DIR__ . "/../../scss"]);
 
-            $compiler->compileString((string)$data);
+            $compiler->compileString(".teste{{$data}}");
 
             return true;
         } catch (SassException $e) {
