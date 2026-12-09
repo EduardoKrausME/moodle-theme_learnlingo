@@ -22,9 +22,11 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_learnlingo;
+namespace theme_learnlingo\admin;
 
 use admin_setting_configtextarea;
+use ScssPhp\ScssPhp\Compiler;
+use ScssPhp\ScssPhp\Exception\SassException;
 
 defined('MOODLE_INTERNAL') || die;
 
@@ -35,7 +37,7 @@ require_once($CFG->libdir . '/adminlib.php');
 /**
  * Keep the same config persistence and validation as the standard admin textarea.
  */
-class admin_setting_configcode extends admin_setting_configtextarea {
+class setting_configcode extends admin_setting_configtextarea {
     /** @var string Syntax language. */
     private $language;
 
@@ -81,7 +83,22 @@ class admin_setting_configcode extends admin_setting_configtextarea {
                 (string)$data)) {
             return get_string('jsonvalidatescssdirective', 'theme_learnlingo');
         }
-        return true;
+
+        // Syntactic validation: compile the snippet in isolation.
+        try {
+            $compiler = new Compiler();
+
+            // If your SCSS uses theme-relative @import directives, enable import paths.
+            $compiler->setImportPaths([__DIR__ . "/../../scss"]);
+
+            $compiler->compileString((string)$data);
+
+            return true;
+        } catch (SassException $e) {
+            // The scssphp exceptions usually include "line X, column Y" in the message.
+            $msg = $e->getMessage();
+            return get_string("error_invalidscss", "theme_eadtraining", $msg);
+        }
     }
 
     /**

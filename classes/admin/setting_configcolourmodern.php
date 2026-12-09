@@ -25,7 +25,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_learnlingo;
+namespace theme_learnlingo\admin;
 
 use admin_setting_configcolourpicker;
 
@@ -38,7 +38,7 @@ require_once($CFG->libdir . '/adminlib.php');
 /**
  * Modern colour setting with native picker, presets, and editable value.
  */
-class admin_setting_configcolourmodern extends admin_setting_configcolourpicker {
+class setting_configcolourmodern extends admin_setting_configcolourpicker {
     /**
      * Return an HTML colour input-compatible six-digit hexadecimal value.
      *

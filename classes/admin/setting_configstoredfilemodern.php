@@ -22,7 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_learnlingo;
+namespace theme_learnlingo\admin;
 
 use admin_setting_configstoredfile;
 use context_user;
@@ -39,7 +39,7 @@ require_once($CFG->libdir . '/adminlib.php');
  * Extending core's stored-file setting preserves configuration ownership,
  * the File API file area and its normal settings form submission behaviour.
  */
-class admin_setting_configstoredfilemodern extends admin_setting_configstoredfile {
+class setting_configstoredfilemodern extends admin_setting_configstoredfile {
     /**
      * Resolve an AJAX setting to a whitelisted canonical config key.
      *

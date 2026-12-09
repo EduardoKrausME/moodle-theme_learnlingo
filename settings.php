@@ -22,9 +22,9 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use theme_learnlingo\admin_setting_configcode;
-use theme_learnlingo\admin_setting_configcolourmodern;
-use theme_learnlingo\admin_setting_configstoredfilemodern;
+use theme_learnlingo\admin\setting_configcode;
+use theme_learnlingo\admin\setting_configcolourmodern;
+use theme_learnlingo\admin\setting_configstoredfilemodern;
 use theme_learnlingo\dark_mode;
 use theme_learnlingo\mcp_banner;
 use theme_learnlingo\pages;
@@ -80,7 +80,7 @@ if ($ADMIN->fulltree) {
         "textcolor" => "#263238",
     ];
     foreach ($colors as $name => $default) {
-        $setting = new admin_setting_configcolourmodern(
+        $setting = new setting_configcolourmodern(
             "theme_learnlingo/{$name}",
             get_string($name, "theme_learnlingo"),
             get_string("{$name}_desc", "theme_learnlingo"),
@@ -96,7 +96,7 @@ if ($ADMIN->fulltree) {
     $PAGE->requires->js_call_amd("theme_learnlingo/code_settings", "init");
 
     // Use the Moodle-wide site logo, shared with core's Appearance > Logos page.
-    $setting = new admin_setting_configstoredfilemodern(
+    $setting = new setting_configstoredfilemodern(
         "core_admin/logo",
         get_string("logo", "theme_learnlingo"),
         get_string("logo_desc", "theme_learnlingo"),
@@ -108,7 +108,7 @@ if ($ADMIN->fulltree) {
     $page->add($setting);
 
     // Favicon file setting.
-    $setting = new admin_setting_configstoredfilemodern(
+    $setting = new setting_configstoredfilemodern(
         "core_admin/favicon",
         get_string("favicon", "theme_learnlingo"),
         get_string("favicon_desc", "theme_learnlingo"),
@@ -149,7 +149,7 @@ if ($ADMIN->fulltree) {
     );
     $page->add($setting);
 
-    $setting = new admin_setting_configcode(
+    $setting = new setting_configcode(
         "theme_learnlingo/homepagehtml",
         get_string("homepagehtml", "theme_learnlingo"),
         get_string("homepagehtml_desc", "theme_learnlingo"),
@@ -161,7 +161,7 @@ if ($ADMIN->fulltree) {
     $setting->set_updatedcallback("theme_reset_all_caches");
     $page->add($setting);
 
-    $setting = new admin_setting_configcode(
+    $setting = new setting_configcode(
         "theme_learnlingo/homepagescss",
         get_string("homepagescss", "theme_learnlingo"),
         get_string("homepagescss_desc", "theme_learnlingo"),
@@ -261,7 +261,7 @@ if ($ADMIN->fulltree) {
     );
     $page->add($setting);
 
-    $setting = new admin_setting_configcode(
+    $setting = new setting_configcode(
         "theme_learnlingo/footerhtml",
         get_string("footerhtml", "theme_learnlingo"),
         get_string("footerhtml_desc", "theme_learnlingo"),
@@ -271,7 +271,7 @@ if ($ADMIN->fulltree) {
     $setting->set_updatedcallback("theme_reset_all_caches");
     $page->add($setting);
 
-    $setting = new admin_setting_configcode(
+    $setting = new setting_configcode(
         "theme_learnlingo/footerscss",
         get_string("footerscss", "theme_learnlingo"),
         get_string("footerscss_desc", "theme_learnlingo"),
@@ -285,7 +285,7 @@ if ($ADMIN->fulltree) {
 
     $PAGE->requires->js_call_amd("theme_learnlingo/footer_settings", "init");
 
-    $setting = new admin_setting_configcolourmodern(
+    $setting = new setting_configcolourmodern(
         "theme_learnlingo/footer_background_color",
         get_string("footer_background_color", "theme_learnlingo"),
         get_string("footer_background_color_desc", "theme_learnlingo"),
@@ -430,7 +430,7 @@ if ($ADMIN->fulltree) {
     );
 
     // Login Background image setting.
-    $setting = new admin_setting_configstoredfilemodern(
+    $setting = new setting_configstoredfilemodern(
         "theme_boost/loginbackgroundimage",
         get_string("loginbackgroundimage", "theme_boost"),
         get_string("loginbackgroundimage_desc", "theme_boost"),
@@ -439,7 +439,7 @@ if ($ADMIN->fulltree) {
     $page->add($setting);
 
     // Optional logo for the login form, independent of the Moodle-wide site logo.
-    $setting = new admin_setting_configstoredfilemodern(
+    $setting = new setting_configstoredfilemodern(
         "theme_learnlingo/loginlogo",
         get_string("loginlogo", "theme_learnlingo"),
         get_string("loginlogo_desc", "theme_learnlingo"),
@@ -537,7 +537,7 @@ if ($ADMIN->fulltree) {
         get_string("scsssettings", "theme_learnlingo")
     );
 
-    $setting = new admin_setting_configcode(
+    $setting = new setting_configcode(
         "theme_learnlingo/scsspre",
         get_string("scsspre", "theme_learnlingo"),
         get_string("scsspre_desc", "theme_learnlingo"),
@@ -547,7 +547,7 @@ if ($ADMIN->fulltree) {
     $setting->set_updatedcallback("theme_learnlingo_purge_css_cache");
     $page->add($setting);
 
-    $setting = new admin_setting_configcode(
+    $setting = new setting_configcode(
         "theme_learnlingo/scss",
         get_string("scss", "theme_learnlingo"),
         get_string("scss_desc", "theme_learnlingo"),
