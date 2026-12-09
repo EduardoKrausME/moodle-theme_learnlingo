@@ -25,11 +25,12 @@
 namespace theme_learnlingo;
 
 use advanced_testcase;
+use theme_learnlingo\admin\setting_configcode;
 
 /**
  * Source highlighting must not change config persistence or edit raw HTML.
  *
- * @covers \theme_learnlingo\admin_setting_configcode
+ * @covers \theme_learnlingo\admin\setting_configcode
  */
 final class code_settings_test extends advanced_testcase {
     /**
@@ -39,7 +40,7 @@ final class code_settings_test extends advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
 
-        $setting = new admin_setting_configcode(
+        $setting = new setting_configcode(
             'theme_learnlingo/homepagehtml', 'Homepage', '', '', 'html'
         );
 
@@ -84,7 +85,7 @@ final class code_settings_test extends advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
 
-        $setting = new admin_setting_configcode(
+        $setting = new setting_configcode(
             'theme_learnlingo/scss', 'Custom SCSS', '', '', 'scss'
         );
 

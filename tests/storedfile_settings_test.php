@@ -28,18 +28,19 @@ use admin_setting_configstoredfile;
 use advanced_testcase;
 use context_system;
 use context_user;
+use theme_learnlingo\admin\setting_configstoredfilemodern;
 
 /**
  * Check that the upload widget preserves Moodle's File API and draft previews.
  *
- * @covers \theme_learnlingo\admin_setting_configstoredfilemodern
+ * @covers \theme_learnlingo\admin\setting_configstoredfilemodern
  */
 final class storedfile_settings_test extends advanced_testcase {
     /**
      * The custom class must remain a core stored-file setting.
      */
     public function test_modern_setting_extends_core_file_setting(): void {
-        $setting = new admin_setting_configstoredfilemodern(
+        $setting = new setting_configstoredfilemodern(
             'theme_learnlingo/loginlogo',
             'Login logo',
             'Upload a logo.',
@@ -59,7 +60,7 @@ final class storedfile_settings_test extends advanced_testcase {
         global $CFG;
         require_once($CFG->libdir . '/adminlib.php');
 
-        $setting = new admin_setting_configstoredfilemodern(
+        $setting = new setting_configstoredfilemodern(
             'theme_learnlingo/loginlogo',
             'Login logo',
             'Upload a logo.',
@@ -94,7 +95,7 @@ final class storedfile_settings_test extends advanced_testcase {
             ['theme_learnlingo/loginlogo', 'loginlogo'],
         ];
         foreach ($settings as [$name, $area]) {
-            $setting = new admin_setting_configstoredfilemodern(
+            $setting = new setting_configstoredfilemodern(
                 $name, 'Image', '', $area, 0, ['maxfiles' => 1, 'accepted_types' => ['image']]
             );
             $html = $setting->output_html('');
@@ -116,17 +117,17 @@ final class storedfile_settings_test extends advanced_testcase {
             'theme_learnlingo/loginlogo',
         ];
         foreach ($settings as $name) {
-            $this->assertSame($name, admin_setting_configstoredfilemodern::normalise_ajax_setting_name(
+            $this->assertSame($name, setting_configstoredfilemodern::normalise_ajax_setting_name(
                 $name, $settings
             ));
-            $this->assertSame($name, admin_setting_configstoredfilemodern::normalise_ajax_setting_name(
+            $this->assertSame($name, setting_configstoredfilemodern::normalise_ajax_setting_name(
                 's_' . str_replace('/', '_', $name), $settings
             ));
         }
-        $this->assertNull(admin_setting_configstoredfilemodern::normalise_ajax_setting_name(
+        $this->assertNull(setting_configstoredfilemodern::normalise_ajax_setting_name(
             's_theme_learnlingo_unknown', $settings
         ));
-        $this->assertNull(admin_setting_configstoredfilemodern::normalise_ajax_setting_name(
+        $this->assertNull(setting_configstoredfilemodern::normalise_ajax_setting_name(
             'core_admin/unknown', $settings
         ));
     }
@@ -158,7 +159,7 @@ final class storedfile_settings_test extends advanced_testcase {
         get_file_storage()->create_file_from_string($record, $bytes);
         set_config('loginlogo', '/white-logo.png', 'theme_learnlingo');
 
-        $setting = new admin_setting_configstoredfilemodern(
+        $setting = new setting_configstoredfilemodern(
             'theme_learnlingo/loginlogo',
             'Login logo',
             'Upload a logo.',
@@ -183,7 +184,7 @@ final class storedfile_settings_test extends advanced_testcase {
         $this->setAdminUser();
         global $USER;
 
-        $setting = new admin_setting_configstoredfilemodern(
+        $setting = new setting_configstoredfilemodern(
             'theme_learnlingo/loginlogo',
             'Login logo',
             '',

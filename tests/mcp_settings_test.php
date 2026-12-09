@@ -697,7 +697,11 @@ final class mcp_settings_test extends advanced_testcase {
                 set_config($name, '.original { color: red; }', 'theme_learnlingo');
                 foreach (['preview', 'execute'] as $method) {
                     try {
-                        $writer->$method(['settings' => [$name => '.example { color: red; } }']], $identity);
+                        $before = (new get_settings())->execute([], $identity);
+                        $writer->$method([
+                            'expected_hash' => $before['state_hash'],
+                            'settings' => [$name => '.example { color: red; } }'],
+                        ], $identity);
                         $this->fail('Malformed SCSS was accepted: ' . $name . ' / ' . $method);
                     } catch (invalid_parameter_exception $e) {
                         $this->assertStringContainsString($name, $e->getMessage());

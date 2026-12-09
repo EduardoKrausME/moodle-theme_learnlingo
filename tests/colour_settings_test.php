@@ -26,11 +26,12 @@ namespace theme_learnlingo;
 
 use admin_setting_configcolourpicker;
 use advanced_testcase;
+use theme_learnlingo\admin\setting_configcolourmodern;
 
 /**
  * Moodle's colour validation and stored config remain compatible with the new editor.
  *
- * @covers \theme_learnlingo\admin_setting_configcolourmodern
+ * @covers \theme_learnlingo\admin\setting_configcolourmodern
  */
 final class colour_settings_test extends advanced_testcase {
     /**
@@ -38,7 +39,7 @@ final class colour_settings_test extends advanced_testcase {
      */
     public function test_colour_setting_uses_core_storage_and_validation(): void {
         $this->resetAfterTest();
-        $setting = new admin_setting_configcolourmodern(
+        $setting = new setting_configcolourmodern(
             'theme_learnlingo/brandcolor', 'Primary', '', '#58cc02'
         );
 
@@ -62,7 +63,7 @@ final class colour_settings_test extends advanced_testcase {
         global $CFG;
         require_once($CFG->libdir . '/adminlib.php');
 
-        $setting = new admin_setting_configcolourmodern(
+        $setting = new setting_configcolourmodern(
             'theme_learnlingo/brandcolor', 'Primary', 'My theme colour', '#58cc02'
         );
 
