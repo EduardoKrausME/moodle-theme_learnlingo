@@ -353,9 +353,10 @@ PROMPT;
      * Parse and fully validate a returned JSON document.
      *
      * @param string $source JSON content without Markdown delimiters.
+     * @param array|null $scssfields Only compile these SCSS fields; null compiles all.
      * @return array Normalized document.
      */
-    public static function parse(string $source): array {
+    public static function parse(string $source, ?array $scssfields = null): array {
         try {
             $data = json_decode(trim($source), true, 32, JSON_THROW_ON_ERROR);
         } catch (JsonException $e) {
@@ -378,7 +379,12 @@ PROMPT;
         $normalized = [];
         foreach (self::definitions() as $name => [$type, $default]) {
             $value = $values[$name];
-            if (self::field_error($name, $type, $value) !== null) {
+            $error = self::field_error($name, $type, $value,
+                $scssfields === null || in_array($name, $scssfields, true));
+            if ($error !== null) {
+                if ($type === 'scss') {
+                    throw new invalid_parameter_exception($name . ': ' . $error);
+                }
                 self::invalid_field($name);
             }
             $normalized[$name] = $value;
@@ -504,9 +510,10 @@ PROMPT;
      * @param string $name Setting name.
      * @param string $type Setting type.
      * @param mixed $value Submitted value.
+     * @param bool $compilescss Whether to compile SCSS, in addition to the safety checks.
      * @return string|null Localized explanation.
      */
-    private static function field_error(string $name, string $type, mixed $value): ?string {
+    private static function field_error(string $name, string $type, mixed $value, bool $compilescss = true): ?string {
         if ($type === 'bool') {
             return is_bool($value) ? null : get_string('jsonvalidateboolean', 'theme_learnlingo');
         }
@@ -534,18 +541,11 @@ PROMPT;
                 str_contains($value, '>') || str_contains($value, "\0"))) {
             return get_string('jsonvalidatetext', 'theme_learnlingo');
         }
-        if (($type === 'html' || $type === 'scss') &&
-            (str_contains($value, '<?') || str_contains($value, "\0"))) {
+        if ($type === 'scss') {
+            return scss_validator::error($name, $value, $compilescss);
+        }
+        if ($type === 'html' && (str_contains($value, '<?') || str_contains($value, "\0"))) {
             return get_string('jsonvalidateexecutable', 'theme_learnlingo');
-        }
-        if ($type === 'scss' &&
-            preg_match('~@import\s+(?:url\s*\(|[\x22\x27]https?://)~i', $value)) {
-            return get_string('jsonvalidateremoteimport', 'theme_learnlingo');
-        }
-        if (in_array($name, ['homepagescss', 'footerscss'], true) &&
-            preg_match('~@(at-root|import|use|forward|extend|keyframes|font-face|charset|namespace|property)\b~i',
-                $value)) {
-            return get_string('jsonvalidatescssdirective', 'theme_learnlingo');
         }
         if ($type === 'html' && preg_match('~<\s*(script|iframe|object|embed|form)\b~i', $value)) {
             return get_string('jsonvalidatehtml', 'theme_learnlingo');

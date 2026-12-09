@@ -149,9 +149,9 @@ final class settings_service {
             $data['settings'][$name] = $value;
         }
         // Image-only operations must not fail because of unrelated legacy HTML/SCSS.
-        // Settings changes still validate the resulting document in full.
+        // Settings changes validate the entire document, but compile only submitted SCSS.
         if ($input) {
-            $validated = branding_exchange::parse(branding_exchange::json($data));
+            $validated = branding_exchange::parse(branding_exchange::json($data), array_keys($input));
             foreach ($input as $name => $unused) {
                 if ($before['settings'][$name] !== $validated['settings'][$name]) {
                     $updates[$name] = $validated['settings'][$name];

@@ -284,6 +284,7 @@ $string['jsonvalidatelength'] = 'Invalid length: received {$a->actual} bytes; ma
 $string['jsonvalidatepagecount'] = 'Invalid pagination: use a string between "1" and "12".';
 $string['jsonvalidateremoteimport'] = 'Invalid SCSS: remote CSS imports are prohibited.';
 $string['jsonvalidatescssdirective'] = 'Invalid SCSS: this Sass/CSS directive is prohibited in homepage or footer styles.';
+$string['error_invalidscss'] = 'Invalid SCSS: {$a}';
 $string['jsonvalidatestring'] = 'Invalid type: expected a string, received {$a}.';
 $string['jsonvalidatetext'] = 'Invalid plain text: HTML tags and NUL characters are not allowed.';
 $string['loginbenefitone'] = 'Practical learning for your routine';

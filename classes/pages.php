@@ -363,6 +363,10 @@ final class pages {
                 preg_match('~@import\s+(?:url\s*\(|[\x22\x27]https?://)~i', $scss)) {
                 throw new moodle_exception('jsonvalidateremoteimport', 'theme_learnlingo');
             }
+            $error = scss_validator::error('pagescss', $scss);
+            if ($error !== null) {
+                throw new \invalid_parameter_exception('scss: ' . $error);
+            }
         }
         $table = $category ? 'theme_learnlingo_pagecats' : 'theme_learnlingo_pages';
         $conditions = $category ? ['slug' => $data->slug] :

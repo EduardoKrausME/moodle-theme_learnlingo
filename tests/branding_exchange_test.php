@@ -224,4 +224,29 @@ final class branding_exchange_test extends advanced_testcase {
         $this->expectException(invalid_parameter_exception::class);
         branding_exchange::parse(branding_exchange::json($data));
     }
+
+    /**
+     * Form and JSON import must reject the same malformed SCSS in all four settings.
+     */
+    public function test_scss_validation_matches_admin_form(): void {
+        $invalid = '.example { color: red; } }';
+        $valid = '.example { color: red; } // Trailing comment';
+        foreach (['homepagescss', 'footerscss', 'scsspre', 'scss'] as $name) {
+            $setting = new \theme_learnlingo\admin\setting_configcode(
+                'theme_learnlingo/' . $name, '', '', '', 'scss');
+            $error = $setting->validate($invalid);
+            $this->assertIsString($error, $name);
+            $result = branding_exchange::validate_import(branding_exchange::json([$name => $invalid]));
+            $this->assertSame([], $result['valid']);
+            $this->assertSame('settings.' . $name, $result['issues'][0]['name']);
+            $this->assertSame($error, $result['issues'][0]['reason']);
+            $this->assertTrue($setting->validate($valid));
+            $this->assertSame([$name => $valid],
+                branding_exchange::validate_import(branding_exchange::json([$name => $valid]))['valid']);
+        }
+
+        $html = new \theme_learnlingo\admin\setting_configcode(
+            'theme_learnlingo/homepagehtml', '', '', '', 'html');
+        $this->assertTrue($html->validate('<section><h1>Welcome</h1></section>'));
+    }
 }

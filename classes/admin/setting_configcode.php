@@ -25,8 +25,7 @@
 namespace theme_learnlingo\admin;
 
 use admin_setting_configtextarea;
-use ScssPhp\ScssPhp\Compiler;
-use ScssPhp\ScssPhp\Exception\SassException;
+use theme_learnlingo\scss_validator;
 
 defined('MOODLE_INTERNAL') || die;
 
@@ -67,7 +66,7 @@ class setting_configcode extends admin_setting_configtextarea {
     }
 
     /**
-     * Block Sass directives that could escape the home/footer component wrapper.
+     * Validate SCSS with the same rules as JSON and MCP.
      *
      * @param mixed $data Submitted value.
      * @return bool|string True or a validation error.
@@ -77,28 +76,11 @@ class setting_configcode extends admin_setting_configtextarea {
         if ($result !== true) {
             return $result;
         }
-        if ($this->language === 'scss' &&
-            preg_match('~/(homepagescss|footerscss)$~', $this->name) &&
-            preg_match('~@(at-root|import|use|forward|extend|keyframes|font-face|charset|namespace|property)\\b~i',
-                (string)$data)) {
-            return get_string('jsonvalidatescssdirective', 'theme_learnlingo');
-        }
-
-        // Syntactic validation: compile the snippet in isolation.
-        try {
-            $compiler = new Compiler();
-
-            // If your SCSS uses theme-relative @import directives, enable import paths.
-            $compiler->setImportPaths([__DIR__ . "/../../scss"]);
-
-            $compiler->compileString(".teste{{$data}}");
-
+        if ($this->language !== 'scss') {
             return true;
-        } catch (SassException $e) {
-            // The scssphp exceptions usually include "line X, column Y" in the message.
-            $msg = $e->getMessage();
-            return get_string("error_invalidscss", "theme_eadtraining", $msg);
         }
+
+        return scss_validator::error(basename($this->name), (string)$data) ?? true;
     }
 
     /**

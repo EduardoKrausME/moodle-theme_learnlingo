@@ -103,7 +103,7 @@ final class home_service {
         }
 
         // Reuse the theme's full HTML/SCSS safety checks and field restrictions.
-        $data = branding_exchange::parse(branding_exchange::json($data));
+        $data = branding_exchange::parse(branding_exchange::json($data), $changes);
         $changedsettings = [];
         foreach (array_unique($changes) as $setting) {
             $changedsettings[$setting] = $data['settings'][$setting];

@@ -284,6 +284,7 @@ $string['jsonvalidatelength'] = 'Tamanho inválido: recebido {$a->actual} bytes,
 $string['jsonvalidatepagecount'] = 'Paginação inválida: use uma string entre "1" e "12".';
 $string['jsonvalidateremoteimport'] = 'SCSS inválido: importação CSS remota não é permitida.';
 $string['jsonvalidatescssdirective'] = 'SCSS inválido: diretiva Sass/CSS não permitida nos campos de estilo específicos de home ou rodapé.';
+$string['error_invalidscss'] = 'SCSS inválido: {$a}';
 $string['jsonvalidatestring'] = 'Tipo inválido: esperado texto (string), recebido {$a}.';
 $string['jsonvalidatetext'] = 'Texto simples inválido: não inclua tags HTML ou caracteres nulos.';
 $string['loginbenefitone'] = 'Aprendizado prático para sua rotina';

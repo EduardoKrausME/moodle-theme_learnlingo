@@ -684,4 +684,27 @@ final class mcp_settings_test extends advanced_testcase {
             $identity
         );
     }
+
+    /**
+     * Invalid SCSS must not reach the database through either settings write tool.
+     */
+    public function test_scss_syntax_is_validated_on_preview_and_execute(): void {
+        $this->require_mcp();
+        $this->resetAfterTest();
+        $identity = $this->identity();
+        foreach ([new update_settings(), new update_styles()] as $writer) {
+            foreach (['homepagescss', 'footerscss', 'scsspre', 'scss'] as $name) {
+                set_config($name, '.original { color: red; }', 'theme_learnlingo');
+                foreach (['preview', 'execute'] as $method) {
+                    try {
+                        $writer->$method(['settings' => [$name => '.example { color: red; } }']], $identity);
+                        $this->fail('Malformed SCSS was accepted: ' . $name . ' / ' . $method);
+                    } catch (invalid_parameter_exception $e) {
+                        $this->assertStringContainsString($name, $e->getMessage());
+                    }
+                    $this->assertSame('.original { color: red; }', get_config('theme_learnlingo', $name));
+                }
+            }
+        }
+    }
 }

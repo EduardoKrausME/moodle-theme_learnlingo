@@ -222,4 +222,25 @@ final class mcp_homepage_test extends advanced_testcase {
         $this->expectException(invalid_parameter_exception::class);
         $writer->preview(['html' => '<script>alert(1)</script><h1>Home</h1>'], $identity);
     }
+
+    /**
+     * Invalid braces must be rejected at preview and execution, before persisting CSS.
+     */
+    public function test_invalid_scss_is_rejected_by_homepage_tool(): void {
+        $this->require_mcp();
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $identity = new authenticated_identity((int)get_admin()->id, 'test', ['mcp:read', 'mcp:write']);
+        set_config('homepagescss', '.original { color: red; }', 'theme_learnlingo');
+        $writer = new update_homepage();
+        foreach (['preview', 'execute'] as $method) {
+            try {
+                $writer->$method(['homepagescss' => '.example { color: red; } }'], $identity);
+                $this->fail('Malformed SCSS was accepted by ' . $method);
+            } catch (invalid_parameter_exception $e) {
+                $this->assertStringContainsString('homepagescss', $e->getMessage());
+            }
+            $this->assertSame('.original { color: red; }', get_config('theme_learnlingo', 'homepagescss'));
+        }
+    }
 }
