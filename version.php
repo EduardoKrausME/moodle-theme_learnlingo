@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version = 2026120800;
-$plugin->release = '2.2.6';
+$plugin->version = 2026120900;
+$plugin->release = '2.2.7';
 $plugin->component = 'theme_learnlingo';
 $plugin->requires = 2024042200;
 $plugin->maturity = MATURITY_STABLE;
