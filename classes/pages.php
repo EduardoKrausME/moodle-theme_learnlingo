@@ -42,6 +42,18 @@ use stdClass;
  */
 final class pages {
     /**
+     * Return the administration URL with the custom pages tab selected.
+     *
+     * @return moodle_url
+     */
+    public static function admin_url(): moodle_url {
+        return new moodle_url('/admin/settings.php', [
+            'section' => 'themesettinglearnlingo',
+            'activetab' => 'theme_learnlingo_pages',
+        ]);
+    }
+
+    /**
      * Return whether the schema is installed, including during upgrade.
      *
      * @return mixed See method declaration.

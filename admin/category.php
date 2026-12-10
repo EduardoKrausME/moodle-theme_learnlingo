@@ -46,12 +46,12 @@ if ($record) {
     $form->set_data($record);
 }
 if ($form->is_cancelled()) {
-    redirect(new moodle_url('/admin/settings.php', ['section' => 'themesettinglearnlingo']));
+    redirect(pages::admin_url());
 }
 if ($data = $form->get_data()) {
     $data->id = $id;
     pages::save_category($data);
-    redirect(new moodle_url('/admin/settings.php', ['section' => 'themesettinglearnlingo']),
+    redirect(pages::admin_url(),
         get_string('changessaved'), null, notification::NOTIFY_SUCCESS);
 }
 echo $OUTPUT->header();

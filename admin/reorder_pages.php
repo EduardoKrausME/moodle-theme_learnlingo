@@ -38,6 +38,4 @@ if (!pages::ready()) {
 }
 pages::move($type, $id, $direction);
 
-$url = new moodle_url('/admin/settings.php', ['section' => 'themesettinglearnlingo']);
-$url->set_anchor('theme_learnlingo_pages');
-redirect($url);
+redirect(pages::admin_url());

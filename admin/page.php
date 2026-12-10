@@ -50,7 +50,7 @@ if ($record) {
     $form->set_data((object)['categoryid' => $categoryid]);
 }
 // The page tree lives on the dedicated Pages settings tab.
-$pagesurl = new moodle_url('/admin/settings.php', ['section' => 'theme_learnlingo_pages']);
+$pagesurl = pages::admin_url();
 if ($form->is_cancelled()) {
     redirect($pagesurl);
 }

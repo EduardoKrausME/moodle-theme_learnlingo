@@ -43,7 +43,7 @@ $table = $deletepage > 0 ? 'theme_learnlingo_pages' : 'theme_learnlingo_pagecats
 $recordid = $deletepage ?: $deletecategory;
 $record = $DB->get_record($table, ['id' => $recordid], '*', MUST_EXIST);
 
-$adminurl = new moodle_url('/admin/settings.php', ['section' => 'themesettinglearnlingo']);
+$adminurl = pages::admin_url();
 $params = $deletepage > 0 ? ['deletepage' => $deletepage] : ['deletecategory' => $deletecategory];
 $url = new moodle_url('/theme/learnlingo/admin/manage_pages.php', $params);
 $PAGE->set_url($url);

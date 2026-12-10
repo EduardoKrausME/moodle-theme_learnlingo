@@ -137,4 +137,28 @@ final class settings_registration_test extends advanced_testcase {
         $tree = admin_get_root(true, true);
         $this->assertInstanceOf(admin_settingpage::class, $tree->locate('themesettinglearnlingo', true));
     }
+
+    /**
+     * Custom page management must return to the registered section and select its pages tab.
+     */
+    public function test_custom_pages_admin_url_selects_registered_tab(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        global $CFG;
+        require_once($CFG->libdir . '/adminlib.php');
+
+        $url = pages::admin_url();
+        $this->assertSame((new \moodle_url('/admin/settings.php'))->get_path(), $url->get_path());
+        $this->assertSame('themesettinglearnlingo', $url->get_param('section'));
+        $this->assertSame('theme_learnlingo_pages', $url->get_param('activetab'));
+        $this->assertNull($url->get_param('sesskey'));
+
+        $tree = admin_get_root(true, true);
+        $settings = $tree->locate($url->get_param('section'), true);
+        $this->assertInstanceOf(\theme_boost_admin_settingspage_tabs::class, $settings);
+        $tabnames = array_map(static function(admin_settingpage $tab): string {
+            return $tab->name;
+        }, $settings->get_tabs());
+        $this->assertContains($url->get_param('activetab'), $tabnames);
+    }
 }
